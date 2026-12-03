@@ -51,7 +51,6 @@ const seekValue = ref(1);
 const jumpValue = ref(1);
 const rangeStart = ref(1);
 const rangeEnd = ref(1);
-const rangeLoop = ref(1);
 const clickLog = ref([]);
 const allClickEnabled = ref(true);
 const skipped = ref(false);
@@ -289,7 +288,8 @@ async function playRange() {
     p.pushLog("playRange", "结束帧必须大于开始帧", "error");
     return;
   }
-  await p.playRange(start, end, Number(rangeLoop.value));
+  // 区间循环次数统一取播放配置卡片里的「循环次数」（opts.loop），帧控制卡片不再单独配置
+  await p.playRange(start, end, Number(opts.loop));
 }
 
 /**
@@ -688,10 +688,8 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKeydown));
         </div>
 
         <div class="row">
-          <label class="row-label">区间循环</label>
+          <label class="row-label">区间播放</label>
           <div class="row-ctl">
-            <input v-model.number="rangeLoop" class="input input-sm input-num" type="number" min="0" />
-            <span class="row-note">0 = 无限</span>
             <button class="btn btn-primary btn-sm" :disabled="!state.totalFrames" @click="playRange">
               播放区间
             </button>

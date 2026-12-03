@@ -8,16 +8,6 @@ export {
   VapPlayState,
   VAPError,
   isVAPError,
-  CustomIndexDB,
-  initDB,
-  dbInsert,
-  dbUpdate,
-  dbSelect,
-  dbDelete,
-  dbSelectAll,
-  dbClear,
-  cleanupExpiredData,
-  trimByCapacity,
 } from "custom-vap";
 
 export { CustomVap as default } from "custom-vap";
